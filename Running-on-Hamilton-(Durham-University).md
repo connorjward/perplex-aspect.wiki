@@ -12,7 +12,20 @@
 
 ### Compiling deal.II
 
-???
+    $ module load cmake/3.12.4 openmpi/gcc/3.1.3 lapack/gcc/3.5.0
+    $ export CC=mpicc; export CXX=mpic++; export FF=???; export FC=??? (look at candi script for exact)
+
+Edit candi.cfg
+
+    BLAS_DIR=/ddn/apps/Cluster-Apps/lapack/gcc-4.9.1/3.5.0/
+    LAPACK_DIR=/ddn/apps/Cluster-Apps/lapack/gcc-4.9.1/3.5.0/
+
+Run the installation:
+    
+    $ ./candi.sh --packages="p4est trilinos dealii" \
+                 --platform=deal.II-toolchain/platforms/supported/centos7.platform \
+                 --prefix=/path/to/install/location \
+                 -j12
 
 ### Compiling ASPECT
 
@@ -34,6 +47,8 @@ Build:
             -DCMAKE_Fortran_COMPILER=`which gfortran` \
             ..
     $ make
+
+## Modulefile?
 
 ## Running
 
