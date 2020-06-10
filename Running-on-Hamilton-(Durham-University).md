@@ -1,6 +1,6 @@
 ## Compilation instructions
 
-- I recommend compiling the full toolchain from scratch to avoid any linker errors that may occur as a result of using the wrong compiler.
+- I recommend compiling the full toolchain from scratch to avoid any linker errors that may occur as a result of using the wrong compiler. This way you know for certain that nothing can go wrong.
 
 - It is really important that ASPECT be compiled using the same compilers as the plugin is compiled with.
 
