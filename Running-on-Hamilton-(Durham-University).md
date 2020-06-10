@@ -1,9 +1,33 @@
+- It is really important that ASPECT be compiled using the same compilers as the plugin is compiled with.
+
+- There is a problem with `openmpi/gcc/2.1.1` on Hamilton. It does not set `LIBRARY_PATH` variable which CMake uses to search for libraries to link to. This is not a problem with `openmpi/gcc/3.1.3` so this is the recommended approach.
+
+- Since deal.II is a shared library (`.so`) it needs to be compiled by the same compiler as ASPECT and the plugin.
+
+## Installing deal.II
+
+???
+
+## Installing ASPECT
+
+(requires deal.II to be installed)
+
+Set up your environment:
+
+    $ module load cmake/3.12.4 openmpi/gcc/3.1.3 lapack/gcc/3.5.0
+
+Build:
+
+    $ mkdir build && cd build
+    $ cmake -DDEAL_II_DIR=/path/to/deal.II -DCMAKE_CXX_COMPILER=`which g++` ..
+    $ make -j<N>
+
 ## Compilation instructions
 
     $ module load cmake/3.12.4 openmpi/gcc/3.1.3 lapack/gcc/3.5.0
     $ cmake -DAspect_DIR=/path/to/aspect \
-            -DCMAKE_CXX_COMPILER=/ddn/apps/Cluster-Apps/gcc/8.2.0/bin/g++ \
-            -DCMAKE_Fortran_COMPILER=/ddn/apps/Cluster-Apps/gcc/8.2.0/bin/gfortran \
+            -DCMAKE_CXX_COMPILER=`which g++` \
+            -DCMAKE_Fortran_COMPILER=`which gfortran` \
             ..
     $ make
 
