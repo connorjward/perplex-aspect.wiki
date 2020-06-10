@@ -5,6 +5,7 @@
             -DCMAKE_CXX_COMPILER=/ddn/apps/Cluster-Apps/gcc/8.2.0/bin/g++ \
             -DCMAKE_Fortran_COMPILER=/ddn/apps/Cluster-Apps/gcc/8.2.0/bin/gfortran \
             ..
+    $ make
 
 ## Running
 
