@@ -12,8 +12,10 @@
 
 ### Compiling deal.II
 
+git clone...
+
     $ module load cmake/3.12.4 openmpi/gcc/3.1.3 lapack/gcc/3.5.0
-    $ export CC=mpicc; export CXX=mpic++; export FF=???; export FC=??? (look at candi script for exact)
+    $ export CC=mpicc; export CXX=mpicxx; export FF=mpif77; export FC=mpif90
 
 Edit candi.cfg
 
@@ -27,6 +29,11 @@ Run the installation:
                  --prefix=/path/to/install/location \
                  -j12
 
+Testing the installation:
+
+    $ cd /path/to/install/location/tmp/build/deal.II-v...
+    $ make test -j<N>
+
 ### Compiling ASPECT
 
 Set up your environment:
@@ -34,6 +41,8 @@ Set up your environment:
     $ module load cmake/3.12.4 openmpi/gcc/3.1.3 lapack/gcc/3.5.0
 
 Build:
+
+git clone...
 
     $ mkdir build && cd build
     $ cmake -DDEAL_II_DIR=/path/to/deal.II -DCMAKE_CXX_COMPILER=`which g++` ..
