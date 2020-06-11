@@ -36,26 +36,18 @@ Testing the installation:
 
 ### Compiling ASPECT
 
-Set up your environment:
-
-    $ module load cmake/3.12.4 openmpi/gcc/3.1.3 lapack/gcc/3.5.0
-
 Build:
 
 git clone...
 
     $ mkdir build && cd build
-    $ cmake -DDEAL_II_DIR=/path/to/deal.II -DCMAKE_CXX_COMPILER=`which g++` ..
+    $ cmake -DDEAL_II_DIR=/path/to/deal.II ..
     $ make -j<N>
 
 ### Compiling the plugin
 
-    $ module load cmake/3.12.4 openmpi/gcc/3.1.3 lapack/gcc/3.5.0
-    $ cmake -DAspect_DIR=/path/to/aspect \
-            -DCMAKE_CXX_COMPILER=`which g++` \
-            -DCMAKE_Fortran_COMPILER=`which gfortran` \
-            ..
-    $ make
+    $ cmake -DAspect_DIR=/path/to/aspect ..
+    $ make -j<N>
 
 ## Modulefile?
 
