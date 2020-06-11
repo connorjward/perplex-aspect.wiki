@@ -51,6 +51,11 @@ git clone...
 
 ## Modulefile?
 
+Place in $HOME/privatemodules
+
+    $ module load use.own
+    $ module load aspect/<version #>
+
 ## Running
 
 Slurm script to run ASPECT:
