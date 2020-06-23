@@ -1,4 +1,4 @@
-## Compilation instructions
+# Compilation instructions
 
 - I recommend compiling the full toolchain from scratch to avoid any linker errors that may occur as a result of using the wrong compiler. This way you know for certain that nothing can go wrong.
 
@@ -8,14 +8,15 @@
 
 - Since deal.II is a shared library (`.so`) it needs to be compiled by the same compiler as ASPECT and the plugin.
 
-### Prerequisites
-
-### Compiling deal.II
-
-git clone...
+## Setup the environment
 
     $ module load cmake/3.12.4 openmpi/gcc/3.1.3 lapack/gcc/3.5.0
     $ export CC=mpicc; export CXX=mpicxx; export FF=mpif77; export FC=mpif90
+
+## Compile deal.II
+
+    $ git clone https://github.com/dealii/candi.git
+    $ cd candi
 
 Edit candi.cfg
 
@@ -34,25 +35,23 @@ Testing the installation:
     $ cd /path/to/install/location/tmp/build/deal.II-v...
     $ make test -j<N>
 
-### Compiling ASPECT
+## Compile ASPECT
 
 Build:
 
-git clone...
-
+    $ git clone https://github.com/geodynamics/aspect.git
+    $ cd aspect
     $ mkdir build && cd build
     $ cmake -DDEAL_II_DIR=/path/to/deal.II ..
     $ make -j<N>
 
-### Compiling the plugin
+# Running instructions
 
-    $ cmake -DAspect_DIR=/path/to/aspect ..
-    $ make -j<N>
-
-## Running
-
-Slurm script to run ASPECT:
+Hamilton uses the Slurm Workload Manager to control jobs which are submitted using the command `sbatch`. 
+Here is an example script that can be used to run ASPECT:
  
+    aspect-mpi.sh
+    -----------------------------------------------------------------------------
     #!/bin/csh
 
     #############################################################################
@@ -67,9 +66,35 @@ Slurm script to run ASPECT:
     #############################################################################
 
     module purge
-    module load use.own aspect
-    module load gsl/gcc/64/1.15 # required to avoid dynamic library error
+    module load cmake/3.12.4 openmpi/gcc/3.1.3 lapack/gcc/3.5.0
+    module load gsl/gcc/64/1.15  # required to avoid dynamic library error
+
+    export CC=mpicc; export CXX=mpicxx; export FF=mpif77; export FC=mpif90
 
     #############################################################################
 
     mpirun -np 12 aspect $1
+
+# Modulefiles
+
+A simpler way to handle the various modules that must be loaded and environment variables that must be exported is to write a custom modulefile and put it in the special folder `$HOME/privatemodules`. For example:
+
+    $HOME/privatemodules/aspect
+    -----------------------------------------------------------------------------
+    #%Module 1.0
+    module-whatis          "Custom ASPECT modulefile."
+    
+    module load cmake/3.12.4 lapack/gcc/3.5.0 openmpi/gcc/3.1.3 
+
+    setenv CC  mpicc
+    setenv CXX mpicxx
+    setenv FF  mpif77
+    setenv FC  mpif90
+
+    setenv DEAL_II_DIR /path/to/deal.ii
+    setenv ASPECT_DIR /path/to/aspect
+
+Your environment can then be set up using the two, much simpler commands:
+
+    $ module load use.own
+    $ module load aspect
