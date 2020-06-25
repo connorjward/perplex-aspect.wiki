@@ -1,4 +1,10 @@
-Clone the ASPECT and plugin repositories:
+It is possible to build and run ASPECT and the plugin without the confusing, extremely slow, and error-prone process of installing deal.II by using a Docker container. The container contains a pre-built deal.II binary as well as all of its dependencies (which are all that are required for ASPECT and the plugin also).
+
+Naturally the following tutorial assumes that you have installed Docker to your machine.
+
+## Setup
+
+Clone the ASPECT and plugin repositories onto your machine:
 
     $ git clone https://github.com/geodynamics/aspect.git
     $ git clone https://github.com/cward97/perplex-aspect.git
@@ -21,3 +27,5 @@ Configure and compile the plugin:
 
     $ mkdir $HOME/perplex-aspect-build
     $ cd $HOME/perplex-aspect-build
+    $ cmake -DAspect_DIR=$HOME/aspect-build $HOME/perplex-aspect
+    $ make
