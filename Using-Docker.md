@@ -4,7 +4,7 @@ Naturally the following tutorial assumes that you have installed Docker to your 
 
 ## Setup
 
-Clone the ASPECT and plugin repositories onto your machine:
+In an empty directory clone the ASPECT and plugin repositories onto your machine:
 
     $ git clone https://github.com/geodynamics/aspect.git
     $ git clone https://github.com/cward97/perplex-aspect.git
@@ -12,11 +12,10 @@ Clone the ASPECT and plugin repositories onto your machine:
 Pull and run the docker image:
 
     $ docker pull dealii/dealii:v9.0.0-gcc-mpi-fulldepscandi-debugrelease
-    $ docker run -v "$(pwd)/aspect:/home/dealii/aspect:ro"  \
-                 -v "$(pwd)/perplex-aspect:/home/dealii/perplex-aspect:ro"  \
-                 -it dealii/dealii:v9.0.0-gcc-mpi-fulldepscandi-debugrelease bash
+    $ docker run -it -v "$(pwd):/home/dealii/shared:ro"  \
+                 dealii/dealii:v9.0.0-gcc-mpi-fulldepscandi-debugrelease bash
 
-Configure and compile ASPECT:
+Inside the container configure and compile ASPECT:
 
     $ mkdir $HOME/aspect-build
     $ cd $HOME/aspect-build
