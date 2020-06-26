@@ -9,6 +9,10 @@ In an empty directory clone the ASPECT and plugin repositories onto your machine
     $ git clone https://github.com/geodynamics/aspect.git
     $ git clone --recurse-submodules https://github.com/cward97/perplex-aspect.git
 
+Now is also a good time to create a directory to hold the parameter files you'll be using:
+
+    $ mkdir model_inputs
+
 Pull and run the docker image:
 
     $ docker pull dealii/dealii:v9.0.0-gcc-mpi-fulldepscandi-debugrelease
@@ -28,3 +32,34 @@ Configure and compile the plugin:
     $ cd $HOME/perplex-aspect-build
     $ cmake -DAspect_DIR=$HOME/aspect-build $HOME/shared/perplex-aspect
     $ make
+
+## Running the models
+
+In order to run your models, add the parameter files to the `model_inputs` directory and make sure to include the following option in them:
+
+    parameter-file.prm
+    ------------------------------------------------------------------------------------------------
+    ...
+    set Additional shared libraries = /home/dealii/perplex-aspect-build/source/libperplexparticle.so
+    ...
+
+ASPECT can then be run from any directory (except from inside `shared` which is read-only) using the command:
+
+    $ $HOME/aspect-build/aspect $HOME/shared/model_inputs/parameter-file.prm
+
+## Retrieving the results
+
+To copy the results to the host machine first you need to find the name of the docker container with the command:
+
+    $ docker ps -a
+
+The resulting output directory can then be copied to the host machine:
+
+    $ docker cp CONTAINER_NAME:/path/to/model_output .
+
+## Restarting a container
+
+It is likely that you will want to return to the container multiple times to run models. In order to do this run:
+
+    $ docker restart CONTAINER_NAME
+    $ docker attach CONTAINER_NAME
