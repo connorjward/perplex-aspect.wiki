@@ -7,7 +7,7 @@ Naturally the following tutorial assumes that you have installed Docker to your 
 In an empty directory clone the ASPECT and plugin repositories onto your machine:
 
     $ git clone https://github.com/geodynamics/aspect.git
-    $ git clone https://github.com/cward97/perplex-aspect.git
+    $ git clone --recurse-submodules https://github.com/cward97/perplex-aspect.git
 
 Pull and run the docker image:
 
@@ -19,12 +19,12 @@ Inside the container configure and compile ASPECT:
 
     $ mkdir $HOME/aspect-build
     $ cd $HOME/aspect-build
-    $ cmake -DCMAKE_BUILD_TYPE=Debug -DDEAL_II_DIR=$HOME/deal.II-v9.0.0 $HOME/aspect
+    $ cmake -DCMAKE_BUILD_TYPE=Debug -DDEAL_II_DIR=$HOME/deal.II-v9.0.0 $HOME/shared/aspect
     $ make
 
 Configure and compile the plugin:
 
     $ mkdir $HOME/perplex-aspect-build
     $ cd $HOME/perplex-aspect-build
-    $ cmake -DAspect_DIR=$HOME/aspect-build $HOME/perplex-aspect
+    $ cmake -DAspect_DIR=$HOME/aspect-build $HOME/shared/perplex-aspect
     $ make
