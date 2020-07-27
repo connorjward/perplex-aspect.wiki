@@ -1,3 +1,5 @@
+[FAQ](FAQ)
+
 ## Running the code
 
 - [Using Docker](Using-Docker)
